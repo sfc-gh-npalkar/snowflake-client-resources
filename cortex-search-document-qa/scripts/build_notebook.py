@@ -261,7 +261,12 @@ CREATE OR REPLACE AGENT SNOWFLAKE_INTELLIGENCE.AGENTS.BANK_DOCUMENT_ASSISTANT
 
 md("""
 Ask the agent a question that needs two documents: the scanned memo and the lending policy.
-In CoWork, pick **Bank Document Assistant** and ask the same question there.
+In CoWork, pick **Bank Document Assistant** and ask the same question there. If your account has a
+CoWork object (`SHOW SNOWFLAKE INTELLIGENCES` returns a row), the picker only lists agents added to it:
+
+```sql
+ALTER SNOWFLAKE INTELLIGENCE <your_object> ADD AGENT SNOWFLAKE_INTELLIGENCE.AGENTS.BANK_DOCUMENT_ASSISTANT;
+```
 """)
 sql("agent_answer", """
 SELECT c.value:text::VARCHAR AS ANSWER

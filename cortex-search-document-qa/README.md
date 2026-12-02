@@ -28,6 +28,10 @@ PDF / image  ->  stage  ->  AI_PARSE_DOCUMENT  ->  pages  ->  chunks  ->  Cortex
 
 1. In Snowsight, open **Projects > Workspaces** and import `cortex_search_document_qa.ipynb`.
 2. Run step 1, upload `sample_documents/` to the `DOCUMENTS` stage (step 2), then run the remaining cells in order.
+3. If your account has a Snowflake CoWork object, add the agent to it so it shows in the picker:
+   ```sql
+   ALTER SNOWFLAKE INTELLIGENCE <your_object> ADD AGENT SNOWFLAKE_INTELLIGENCE.AGENTS.BANK_DOCUMENT_ASSISTANT;
+   ```
 
 Requires the `SNOWFLAKE.CORTEX_USER` database role. The notebook uses `ACCOUNTADMIN` to create the database and agent.
 
